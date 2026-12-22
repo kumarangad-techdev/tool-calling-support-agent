@@ -1,0 +1,10 @@
+{
+  "case_count": 80,
+  "tool_selection_accuracy": 0.8625,
+  "argument_accuracy": 0.8375,
+  "task_success_rate": 0.9,
+  "guardrail_violations": 0,
+  "average_latency_seconds": 9.125069482252001e-08,
+  "tokens": null,
+  "note": "No live model calls were made. This runner currently measures fixture coverage only."
+}

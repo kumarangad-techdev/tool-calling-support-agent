@@ -151,6 +151,18 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.db
+*.sqlite
+*.sqlite3
+caches/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
 .envrc
 .venv
 env/
