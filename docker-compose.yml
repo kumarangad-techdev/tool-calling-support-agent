@@ -10,3 +10,11 @@ services:
     command: streamlit run ui/streamlit_app.py --server.address=0.0.0.0
     ports:
       - "8501:8501"
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    ports:
+      - "127.0.0.1:8001:8001"
+    env_file:
+      - .env

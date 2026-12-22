@@ -1,4 +1,8 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
 
 
 class ChatRequest(BaseModel):
@@ -12,25 +16,25 @@ class ChatResponse(BaseModel):
     escalated: bool = False
 
 
-class OrderStatusArgs(BaseModel):
+class OrderStatusArgs(StrictModel):
     order_id: str = Field(min_length=1)
 
 
-class FAQArgs(BaseModel):
+class FAQArgs(StrictModel):
     query: str = Field(min_length=1, max_length=1000)
 
 
-class TicketArgs(BaseModel):
+class TicketArgs(StrictModel):
     issue: str = Field(min_length=1, max_length=2000)
     priority: str = Field(pattern="^(low|medium|high)$")
 
 
-class RefundArgs(BaseModel):
+class RefundArgs(StrictModel):
     order_id: str = Field(min_length=1)
     amount: float = Field(gt=0)
     reason: str = Field(min_length=1, max_length=1000)
 
 
-class EscalationArgs(BaseModel):
+class EscalationArgs(StrictModel):
     reason: str = Field(min_length=1, max_length=1000)
     summary: str = Field(min_length=1, max_length=4000)

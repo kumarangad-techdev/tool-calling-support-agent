@@ -13,6 +13,7 @@ from app.db import initialize
 from app.llm import create_client
 from app.prompts import SYSTEM_PROMPT
 from app.schemas import ChatRequest, ChatResponse
+from app.tool_gateway import ToolGateway
 
 
 @asynccontextmanager
@@ -45,11 +46,14 @@ def chat(request: ChatRequest, x_customer_id: str = Header(...)) -> ChatResponse
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": request.message},
     ]
+    mcp_settings = app.state.settings.model_copy(update={"MCP_CUSTOMER_ID": x_customer_id})
+    gateway = ToolGateway(mcp_settings)
     answer, tools_called, escalated = agent_loop(
         app.state.client,
         app.state.settings,
         messages,
         x_customer_id,
         app.state.connection,
+        gateway,
     )
     return ChatResponse(answer=answer, tools_called=tools_called, escalated=escalated)
