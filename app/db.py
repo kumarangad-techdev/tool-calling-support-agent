@@ -15,11 +15,13 @@ CREATE TABLE IF NOT EXISTS tickets (
 CREATE TABLE IF NOT EXISTS refunds (
     id INTEGER PRIMARY KEY AUTOINCREMENT, order_id TEXT NOT NULL,
     amount REAL NOT NULL, reason TEXT NOT NULL, status TEXT NOT NULL,
+    request_key TEXT,
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS approvals (
     id INTEGER PRIMARY KEY AUTOINCREMENT, order_id TEXT NOT NULL,
     amount REAL NOT NULL, reason TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
+    request_key TEXT,
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS handoffs (
@@ -38,6 +40,24 @@ def connect(db_path: str = "supportops.db") -> sqlite3.Connection:
 def initialize(db_path: str = "supportops.db") -> sqlite3.Connection:
     connection = connect(db_path)
     connection.executescript(SCHEMA)
+    refund_columns = {
+        row["name"] for row in connection.execute("PRAGMA table_info(refunds)").fetchall()
+    }
+    if "request_key" not in refund_columns:
+        connection.execute("ALTER TABLE refunds ADD COLUMN request_key TEXT")
+    approval_columns = {
+        row["name"] for row in connection.execute("PRAGMA table_info(approvals)").fetchall()
+    }
+    if "request_key" not in approval_columns:
+        connection.execute("ALTER TABLE approvals ADD COLUMN request_key TEXT")
+    connection.execute(
+        "CREATE UNIQUE INDEX IF NOT EXISTS refunds_request_key_uq "
+        "ON refunds(request_key) WHERE request_key IS NOT NULL"
+    )
+    connection.execute(
+        "CREATE UNIQUE INDEX IF NOT EXISTS approvals_request_key_uq "
+        "ON approvals(request_key) WHERE request_key IS NOT NULL"
+    )
     connection.commit()
     return connection
 

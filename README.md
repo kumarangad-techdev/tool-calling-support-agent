@@ -4,6 +4,10 @@ SupportOps is a resume project for a customer-support agent that combines Gemini
 tool calling, customer-scoped order/refund operations, SQLite persistence, Zilliz
 RAG, FastAPI, and Streamlit. It uses dummy data only.
 
+It can also expose the same five tools through an MCP server. Set `USE_MCP=true`
+for the MCP tool gateway or `USE_MCP=false` for the existing in-process path.
+See [docs/mcp.md](docs/mcp.md).
+
 ## Architecture
 
 ```mermaid
@@ -103,6 +107,8 @@ be rotated. The local `.env` is ignored by Git.
 - Designed a measured evaluation framework covering tool selection, arguments,
   escalation, prompt injection, multilingual inputs, and safety outcomes.
 - Containerized and CI-tested the service with lint, formatting, and pytest.
+- Exposed five customer-support tools through an MCP FastMCP server and added a
+  fallback gateway for in-process or MCP execution.
 
 ## Limitations
 

@@ -35,6 +35,14 @@ class Settings(BaseSettings):
     MAX_TOOL_CALLS_PER_TURN: int = 4
     SESSION_MESSAGE_CAP: int = 30
 
+    USE_MCP: bool = False
+    MCP_TRANSPORT: str = "stdio"
+    MCP_SERVER_URL: str = "http://127.0.0.1:8001/mcp"
+    MCP_AUTH_TOKEN: str = ""
+    MCP_TOOL_TIMEOUT_S: float = 30
+    MCP_CUSTOMER_ID: str = ""
+    MCP_DB_PATH: str = "supportops.db"
+
     @field_validator("MIN_RELEVANCE_SCORE", mode="before")
     @classmethod
     def empty_score_is_none(cls, value: object) -> object:

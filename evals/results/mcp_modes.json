@@ -1,0 +1,11 @@
+{
+  "in_process": {
+    "rounds": 3,
+    "average_seconds": 3.029999788850546e-05
+  },
+  "mcp_stdio": {
+    "rounds": 3,
+    "average_seconds": 2.2965952000037455
+  },
+  "note": "Local tool latency comparison only; Gemini evaluation not run."
+}
